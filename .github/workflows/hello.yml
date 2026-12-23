@@ -1,0 +1,21 @@
+name: Hello Workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Show system info
+        run: |
+          whoami
+          date
+          uname -a
+
+      - name: List files
+        run: ls -la
