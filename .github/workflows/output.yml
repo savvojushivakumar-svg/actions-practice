@@ -1,0 +1,15 @@
+name: Output Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  pass-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a value
+        id: maker
+        run: echo "today=$(date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Use the value
+        run: echo "Step 1 said today is ${{ steps.maker.outputs.today }}"
